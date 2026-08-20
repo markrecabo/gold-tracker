@@ -98,8 +98,8 @@ class SymbolChart {
       autoScale: true
     });
 
-    // Subscribe to crosshair for info
-    this.candleSeries.subscribeCrosshairMove(param => this.onCrosshairMove(param));
+    // Subscribe to crosshair for info (v4 API: on chart, not series)
+    this.chart.subscribeCrosshairMove(param => this.onCrosshairMove(param));
     
     // Load initial data
     this.loadData('5m');
