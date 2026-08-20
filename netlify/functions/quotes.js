@@ -5,7 +5,7 @@ const TWELVE_DATA_API_KEY = process.env.TWELVE_DATA_API_KEY || 'demo';
 
 const SYMBOLS = {
   'XAUUSD': 'OANDA:XAU_USD',
-  'DXY': 'DXY',
+  'DXY': 'DX-Y.NYB',
   'USOIL': 'OANDA:WTICO_USD'
 };
 
@@ -17,9 +17,14 @@ const SYMBOL_NAMES = {
 
 async function fetchFinnhubQuote(symbol) {
   try {
+    // Skip Finnhub for DXY - doesn't support it
+    if (symbol === 'DX-Y.NYB') return null;
+    
     const response = await fetch(`https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(symbol)}&token=${FINNHUB_API_KEY}`);
     if (!response.ok) throw new Error(`Finnhub ${response.status}`);
     const data = await response.json();
+    // Check if valid data returned
+    if (!data.c || data.c === 0) return null;
     return {
       symbol,
       price: data.c,
@@ -39,6 +44,9 @@ async function fetchFinnhubQuote(symbol) {
 
 async function fetchTwelveDataQuote(symbol) {
   try {
+    // Skip TwelveData for DXY - doesn't have a reliable symbol
+    if (symbol === 'DX-Y.NYB') return null;
+    
     const response = await fetch(`https://api.twelvedata.com/quote?symbol=${encodeURIComponent(symbol)}&apikey=${TWELVE_DATA_API_KEY}`);
     if (!response.ok) throw new Error(`TwelveData ${response.status}`);
     const data = await response.json();
