@@ -1,0 +1,17 @@
+{
+  "name": "gold-tracker",
+  "version": "1.0.0",
+  "description": "Live XAUUSD, DXY, USOIL tracker with curated news",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'Static build - no build step needed'",
+    "deploy": "netlify deploy --prod"
+  },
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.0.0"
+  },
+  "type": "module"
+}
